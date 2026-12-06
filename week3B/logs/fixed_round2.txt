@@ -1,5 +1,0 @@
-=== fixed round 2 ===
-========== Fourth quadrant: non-blocking + message passing ==========
-version=fixed  (gRPC-go 22c3f92: send on closed channel)
-RESULT: no panic -> fixed version
-exit=0
