@@ -1,0 +1,32 @@
+=== buggy round 1 ===
+========== Fourth quadrant: non-blocking + message passing ==========
+version=buggy  (gRPC-go 22c3f92: send on closed channel)
+panic: send on closed channel
+
+goroutine 7 [running]:
+main.writeStatus(0x1, 0xc0000d2000, 0xc00000a180, 0xc00000a188, 0x1)
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:48 +0xca
+main.run.func2(0x0?)
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:76 +0x5a
+created by main.run in goroutine 1
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:74 +0xc5
+panic: send on closed channel
+
+goroutine 10 [running]:
+main.writeStatus(0x1, 0xc0000d2000, 0xc00000a180, 0xc00000a188, 0x4)
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:48 +0xca
+main.run.func2(0x0?)
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:76 +0x5a
+created by main.run in goroutine 1
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:74 +0xc5
+panic: send on closed channel
+
+goroutine 8 [running]:
+main.writeStatus(0x1, 0xc0000d2000, 0xc00000a180, 0xc00000a188, 0x2)
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:48 +0xca
+main.run.func2(0x0?)
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:76 +0x5a
+created by main.run in goroutine 1
+	C:/Users/admin/WorkBuddy/2026-11-26-16-13-34/go-concurrency-bugs/Week3_B/repro_grpc_closed_channel.go:74 +0xc5
+exit status 2
+exit=1
