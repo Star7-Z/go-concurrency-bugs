@@ -1,22 +1,15 @@
 @echo off
-rem Week3_C2 demo: run fixed then buggy, pause between for screenshots
-rem go is the portable copy under .tools, no system install needed
+rem Week3 C2 demo: run the Kubernetes mux reproduction and pause for screenshots.
+rem C2 has NO -version switch: main() runs fixed first, then buggy (fatal at end).
+rem Uses `go` from PATH. Install Go 1.23.4 and add it to PATH (see README).
 cd /d %~dp0
-set GOEXE=C:\Users\admin\WorkBuddy\2026-11-22-17-03-03\.tools\go\bin\go.exe
+set GOEXE=go
 
 echo ============================================
-echo  1/2  fixed  version (should exit cleanly)
+echo  Kubernetes mux: fixed then buggy in one run
+echo  fixed exits cleanly; buggy fatal deadlock is EXPECTED
 echo ============================================
-"%GOEXE%" run repro_k8s_mux.go -version=fixed
+"%GOEXE%" run repro_k8s_mux.go
 echo.
-echo [exit code above should be 0 / no fatal]
-pause
-
-echo.
-echo ============================================
-echo  2/2  buggy  version (fatal deadlock expected!)
-echo ============================================
-"%GOEXE%" run repro_k8s_mux.go -version=buggy
-echo.
-echo [fatal error: all goroutines are asleep - deadlock!  -- this is EXPECTED]
+echo [expect: "fatal error: all goroutines are asleep - deadlock!" at the end]
 pause
