@@ -28,6 +28,17 @@ go.work.sum
 # env file
 .env
 
+# Build output directory (Makefile `make build`)
+bin/
+
 # Editor/IDE
-# .idea/
-# .vscode/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Credentials (never commit)
+*.pem
+*.key
+credentials.json
+secrets.*
