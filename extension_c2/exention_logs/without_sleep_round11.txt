@@ -1,0 +1,55 @@
+=== without_sleep_round11 ===
+=== go version: go version go1.23.4 darwin/arm64 ===
+=== start: 2026-12-06 22:28:41 ===
+========== 修复前：持锁 + 裸发送（原始 Bug） ==========
+[     0.0ms] [场景] watcher B 已注册但不再读取 result channel（人还没被移除）
+[     0.1ms] [Stop(B)] 尝试拿锁清理 watcher B……
+[     0.1ms] [distribute] 拿到锁，开始分发 "pod-updated"（修复前逻辑：裸发送）
+[     0.1ms] [distribute] → 向 watcher "A" 发送……
+[     0.1ms] [distribute] → 向 watcher "B" 发送……
+[     0.1ms] [watcher A] 收到: pod-updated
+[  1001.2ms] [检查] ✗ distribute 卡住超过 1 秒 —— 阻塞在 w.result <- ev 上，且 m.lock 未释放
+[  3002.4ms] [检查] ✗ Stop(B) 2 秒都没返回 → 死锁确认
+[  3002.6ms] [收尾] 尝试清理并退出……
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [sync.Mutex.Lock]:
+sync.runtime_SemacquireMutex(0x2?, 0x2?, 0x24?)
+	/usr/local/go/src/runtime/sema.go:95 +0x28
+sync.(*Mutex).lockSlow(0x14000092030)
+	/usr/local/go/src/sync/mutex.go:173 +0x174
+sync.(*Mutex).Lock(...)
+	/usr/local/go/src/sync/mutex.go:92
+main.runCase(0x0)
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:195 +0x418
+main.main()
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:213 +0xdc
+
+goroutine 18 [chan receive]:
+main.runCase.func1()
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:135 +0x80
+created by main.runCase in goroutine 1
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:134 +0x150
+
+goroutine 19 [chan send]:
+main.(*Mux).distributeBuggy(0x14000092030, {{0x100c3362f, 0xb}})
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:85 +0x174
+main.runCase.func2()
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:152 +0x50
+created by main.runCase in goroutine 1
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:148 +0x1f0
+
+goroutine 20 [sync.Mutex.Lock]:
+sync.runtime_SemacquireMutex(0x2?, 0xa0?, 0x2c?)
+	/usr/local/go/src/runtime/sema.go:95 +0x28
+sync.(*Mutex).lockSlow(0x14000092030)
+	/usr/local/go/src/sync/mutex.go:173 +0x174
+sync.(*Mutex).Lock(...)
+	/usr/local/go/src/sync/mutex.go:92
+main.(*muxWatcher).stopBuggy(0x140000a0180, 0x14000092030)
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:107 +0x94
+main.runCase.func3()
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:165 +0x6c
+created by main.runCase in goroutine 1
+	/Users/zhongqinxuan/CodeBuddy/20261206214208/extension_c2/without_sleep.go:160 +0x26c
+exit_code=2 deadlock=1

@@ -1,0 +1,16 @@
+=== without_sleep_round17 ===
+=== go version: go version go1.23.4 darwin/arm64 ===
+=== start: 2026-12-06 22:29:18 ===
+========== 修复前：持锁 + 裸发送（原始 Bug） ==========
+[     0.0ms] [场景] watcher B 已注册但不再读取 result channel（人还没被移除）
+[     0.1ms] [Stop(B)] 尝试拿锁清理 watcher B……
+[     0.1ms] [distribute] 拿到锁，开始分发 "pod-updated"（修复前逻辑：裸发送）
+[     0.2ms] [distribute] → 向 watcher "A" 发送……
+[     0.2ms] [检查] distribute 正常完成
+[     0.2ms] [检查] Stop(B) 正常返回
+[     0.2ms] [收尾] 尝试清理并退出……
+[     0.2ms] [watcher A] 收到: pod-updated
+[     0.3ms] [收尾] 本场景正常结束
+
+（如果你看到这行，说明 buggy 场景没有触发全局死锁，检查复现逻辑！）
+exit_code=0 deadlock=0
